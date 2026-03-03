@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Salon Lumière | チャットサポート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="salon-brand">
+          <span class="brand-icon">✦</span>
+          <div>
+            <div class="brand-name">Hair Salon Lumière</div>
+            <div class="brand-tagline">ヘアサロン ルミエール</div>
+          </div>
+        </div>
+        <div class="header-status">
+          <span class="status-dot"></span>
+          <span class="status-text">オンライン</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chat area -->
+    <main class="chat-main">
+      <div class="chat-container" id="chatContainer">
+        <!-- Welcome message -->
+        <div class="message-row bot">
+          <div class="avatar bot-avatar">ル</div>
+          <div class="bubble-wrapper">
+            <div class="bubble bot-bubble">
+              <p>こんにちは！✨ Hair Salon Lumière のAIアシスタント「ルミ」です。</p>
+              <p>ご予約・メニュー・料金など、なんでもお気軽にご質問ください。</p>
+            </div>
+            <div class="bubble-time" id="welcomeTime"></div>
+          </div>
+        </div>
+
+        <!-- Quick reply buttons -->
+        <div class="quick-replies" id="quickReplies">
+          <button class="quick-btn" onclick="sendQuick('メニューと料金を教えてください')">💇 メニュー・料金</button>
+          <button class="quick-btn" onclick="sendQuick('予約したいのですが、空きはありますか？')">📅 予約について</button>
+          <button class="quick-btn" onclick="sendQuick('営業時間と場所を教えてください')">🕐 営業時間・場所</button>
+          <button class="quick-btn" onclick="sendQuick('スタッフを紹介してください')">👩‍🎨 スタッフ紹介</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Input area -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="メッセージを入力..."
+          rows="1"
+          onkeydown="handleKeydown(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">Powered by Claude AI &nbsp;|&nbsp; Hair Salon Lumière</div>
+    </footer>
+  </div>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
